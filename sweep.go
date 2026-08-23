@@ -15,6 +15,11 @@ func (s *Service) SweepExpired(ctx context.Context) (int, error) {
 	now := s.now()
 	n := 0
 	for _, rec := range s.tokens.byID {
+		// 遍历过程中随时响应 ctx 取消（preStop 已 cancel 清理协程），
+		// 避免扫完整张过期表才返回、Pod 被 SIGKILL。
+		if err := ctx.Err(); err != nil {
+			return n, err
+		}
 		st := rec.token.State
 		if st != StateIssued && st != StateLeased {
 			continue
