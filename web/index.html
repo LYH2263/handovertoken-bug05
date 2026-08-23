@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"/>
+  <title>移交令牌</title>
+  <link rel="stylesheet" href="/static/style.css"/>
+</head>
+<body>
+  <header><h1>一次性移交令牌</h1></header>
+  <main>
+    <section id="health"></section>
+    <section>
+      <h2>签发</h2>
+      <input id="subject" placeholder="主题 subject"/>
+      <input id="issuer" placeholder="签发者"/>
+      <input id="holder" placeholder="持有者"/>
+      <textarea id="payload" rows="2" placeholder="载荷"></textarea>
+      <input id="ttl" type="number" value="300" placeholder="TTL 秒"/>
+      <button id="issue">签发</button>
+      <pre id="issue-out"></pre>
+    </section>
+    <section>
+      <h2>消费 / 续期 / 撤销</h2>
+      <input id="token-id" placeholder="令牌 ID"/>
+      <input id="secret" placeholder="密钥 secret"/>
+      <input id="consumer" placeholder="消费者"/>
+      <button id="consume">消费</button>
+      <button id="renew">续期</button>
+      <button id="revoke">撤销</button>
+      <pre id="action-out"></pre>
+    </section>
+    <section>
+      <h2>活跃令牌</h2>
+      <button id="refresh">刷新</button>
+      <pre id="tokens"></pre>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
